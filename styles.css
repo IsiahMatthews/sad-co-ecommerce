@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1a1a1a;
+    background-color: #ffffff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #000000;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+section {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 24px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/** Featured Items **/
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.product-card {
+    border: 1px solid #dddddd;
+    padding: 20px;
+    text-align: center;
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    background-color: #eeeeee;
+    margin-bottom: 16px;
+}
+
+/** Media Phone View **/
+@media (max-width: 768x) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 20px;
+    }
+
+    .about-section {
+        flex-direction: column;
+    }
+}
+
+/** About Section **/
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-image {
+    flex: 1;
+    height: 250px;
+    background-color: #eeeeee;
+}
+
+/** Size Selector **/
+.size-selector {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.size-btn {
+    padding: 6px 10px;
+    border: 1px solid #999999;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.size-btn.selected {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
