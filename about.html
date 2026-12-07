@@ -1,33 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - S.A.D. Co.</title>
-    <meta name="viewport" content="width=device-width, inital-scale=1.0">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-    <h1>S.A.D. Co.</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#products">Products</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-<main>
-    <section class="about-section">
-        <div class="about-text">
-            <h2>Our Mission</h2>
-            <p>
-                S.A.D. Co. represents the journey of becoming better through awareness, consistency, and personal growth.
-            </p>
+
+    <header>
+        <h1>S.A.D. Co.</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#products">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <button id="cart-toggle" type="button">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <aside
+        id="cart-drawer"
+        class="cart-drawer"
+        aria-label="Shopping cart"
+        aria-hidden="true"
+        inert
+    >
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+
+            <button
+                id="cart-close"
+                type="button"
+                aria-label="Close shopping cart"
+            >
+                &times;
+            </button>
         </div>
-        <div class="about-image"></div>
-    </section>
-</main>
-<footer>
-    <p>&copy;2026 S.A.D. Co.</p>
-</footer>
+
+        <div id="cart-items" class="cart-items">
+            <p>Your cart is currently empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <h3>Subtotal:</h3>
+                <p id="cart-total">$0.00</p>
+            </div>
+
+            <button id="continue-shopping" type="button">
+                Continue Shopping
+            </button>
+        </div>
+    </aside>
+
+    <main>
+        <section class="about-section">
+            <div class="about-text">
+                <h2>Our Mission</h2>
+
+                <p>
+                    S.A.D. Co. represents the journey of becoming better through awareness, consistency, and personal growth.
+                </p>
+            </div>
+
+            <div class="about-image"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 S.A.D. Co.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
