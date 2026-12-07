@@ -15,12 +15,61 @@ const products = [
     id: 3,
     name: "Discipline Hat",
     price: 22,
-    sizes: ["OS"]
+    sizes: ["S", "M", "L"]
   }
 ];
 
-// Shopping cart array
-let cart = [];
+// Day 14: Local storage key
+const CART_STORAGE_KEY = "sad-co-cart";
+
+// Day 14: Retrieve saved shopping cart
+function loadCart() {
+  try {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+    if (!savedCart) {
+      return [];
+    }
+
+    const parsedCart = JSON.parse(savedCart);
+
+    if (!Array.isArray(parsedCart)) {
+      return [];
+    }
+
+    return parsedCart.filter(function (item) {
+      return (
+        item &&
+        typeof item.id === "number" &&
+        typeof item.name === "string" &&
+        typeof item.size === "string" &&
+        Number.isFinite(item.price) &&
+        item.price >= 0 &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      );
+    });
+
+  } catch (error) {
+    console.error("Unable to load shopping cart:", error);
+    return [];
+  }
+}
+
+// Day 14: Initialize cart with saved data
+let cart = loadCart();
+
+// Day 14: Save shopping cart
+function saveCart() {
+  try {
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify(cart)
+    );
+  } catch (error) {
+    console.error("Unable to save shopping cart:", error);
+  }
+}
 
 // DOM elements
 const productGrid = document.querySelector(".product-grid");
@@ -105,24 +154,41 @@ function renderCart() {
       <p>Your cart is currently empty.</p>
     `;
   } else {
-    cartItems.innerHTML = cart.map(function (item, index) {
-      return `
-        <div class="cart-item">
-          <h3>${item.name}</h3>
-          <p>Size: ${item.size}</p>
-          <p>Quantity: ${item.quantity}</p>
-          <p>$${(item.price * item.quantity).toFixed(2)}</p>
+    cartItems.innerHTML = "";
 
-          <button
-            class="remove-item"
-            data-index="${index}"
-            type="button"
-          >
-            Remove
-          </button>
-        </div>
-      `;
-    }).join("");
+    cart.forEach(function (item, index) {
+      const cartItem = document.createElement("div");
+      cartItem.className = "cart-item";
+
+      const name = document.createElement("h3");
+      name.textContent = item.name;
+
+      const size = document.createElement("p");
+      size.textContent = `Size: ${item.size}`;
+
+      const quantity = document.createElement("p");
+      quantity.textContent = `Quantity: ${item.quantity}`;
+
+      const price = document.createElement("p");
+      price.textContent =
+        `$${(item.price * item.quantity).toFixed(2)}`;
+
+      const removeButton = document.createElement("button");
+      removeButton.className = "remove-item";
+      removeButton.dataset.index = index;
+      removeButton.type = "button";
+      removeButton.textContent = "Remove";
+
+      cartItem.append(
+        name,
+        size,
+        quantity,
+        price,
+        removeButton
+      );
+
+      cartItems.appendChild(cartItem);
+    });
   }
 
   // Calculate total quantity
@@ -185,6 +251,9 @@ cartButtons.forEach(function (button) {
       });
     }
 
+    // Day 14: Save updated cart
+    saveCart();
+
     // Update shopping cart
     renderCart();
 
@@ -209,8 +278,16 @@ cartItems.addEventListener("click", function (event) {
 
   const index = Number(removeButton.dataset.index);
 
-  if (Number.isInteger(index) && index >= 0 && index < cart.length) {
+  if (
+    Number.isInteger(index) &&
+    index >= 0 &&
+    index < cart.length
+  ) {
     cart.splice(index, 1);
+
+    // Day 14: Save updated cart after removal
+    saveCart();
+
     renderCart();
   }
 });
