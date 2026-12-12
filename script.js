@@ -721,3 +721,255 @@ window.addEventListener("pageshow", function() {
     cart = loadCart();
     renderCart();
 });
+
+// Contact Form Elements
+
+const contactForm =
+    document.querySelector("#contact-form");
+
+const contactMessage =
+    document.querySelector("#contact-message");
+
+const messageCount =
+    document.querySelector("#message-count");
+
+const contactSuccess =
+    document.querySelector("#contact-success");
+
+const CONTACT_MESSAGE_LIMIT = 500;
+
+// Required Contact Fields
+
+const contactRequiredFields = [
+    "contact-name",
+    "contact-email",
+    "contact-inquiry",
+    "contact-subject",
+    "contact-message"
+];
+
+// Display Contact Form Errors
+
+function showContactError(field, message) {
+
+    const errorElement =
+        document.getElementById(`${field.id}-error`);
+
+    field.classList.add("input-error");
+    field.setAttribute("aria-invalid", "true");
+
+    if (errorElement) {
+        errorElement.textContent = message;
+    }
+}
+
+// Clear Contact Form Errors
+
+function clearContactError(field) {
+
+    const errorElement =
+        document.getElementById(`${field.id}-error`);
+
+    field.classList.remove("input-error");
+    field.removeAttribute("aria-invalid");
+
+    if (errorElement) {
+        errorElement.textContent = "";
+    }
+}
+
+// Validate Individual Contact Fields
+
+function validateContactField(field) {
+
+    const value = field.value.trim();
+
+    clearContactError(field);
+
+    // Make sure required fields are not empty
+
+    if (!value) {
+
+        showContactError(
+            field,
+            "This field is required."
+        );
+
+        return false;
+    }
+
+    // Validate the customer's email address
+
+    if (
+        field.id === "contact-email" &&
+        field.validity.typeMismatch
+    ) {
+
+        showContactError(
+            field,
+            "Please enter a valid email address."
+        );
+
+        return false;
+    }
+
+    // Check the message character limit
+
+    if (
+        field.id === "contact-message" &&
+        field.value.length > CONTACT_MESSAGE_LIMIT
+    ) {
+
+        showContactError(
+            field,
+            "Your message cannot exceed 500 characters."
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+// Update Message Character Count
+
+function updateMessageCount() {
+
+    if (!contactMessage || !messageCount) return;
+
+    const currentLength = contactMessage.value.length;
+
+    messageCount.textContent =
+        `${currentLength} / ${CONTACT_MESSAGE_LIMIT}`;
+
+    messageCount.classList.toggle(
+        "character-limit",
+        currentLength >= CONTACT_MESSAGE_LIMIT
+    );
+}
+
+// Validate the Entire Contact Form
+
+function validateContactForm() {
+
+    let isValid = true;
+    let firstInvalidField = null;
+
+    contactRequiredFields.forEach(function(fieldId) {
+
+        const field = document.getElementById(fieldId);
+
+        if (!field) return;
+
+        if (!validateContactField(field)) {
+
+            isValid = false;
+
+            if (!firstInvalidField) {
+                firstInvalidField = field;
+            }
+        }
+    });
+
+    // Move focus to the first field that needs correction
+
+    if (firstInvalidField) {
+        firstInvalidField.focus();
+    }
+
+    return isValid;
+}
+
+// Handle Contact Form Submission
+
+function handleContactSubmission(event) {
+
+    event.preventDefault();
+
+    contactSuccess.hidden = true;
+
+    // Stop submission if any fields are invalid
+
+    if (!validateContactForm()) return;
+
+    const formData = new FormData(contactForm);
+
+    // Organize the form information into an object
+
+    const inquiry = {
+        fullName: formData.get("fullName").trim(),
+        email: formData.get("email").trim(),
+        orderNumber: formData.get("orderNumber").trim(),
+        inquiryType: formData.get("inquiryType"),
+        subject: formData.get("subject").trim(),
+        message: formData.get("message").trim(),
+        submittedAt: new Date().toISOString()
+    };
+
+    // Simulate a successful submission without sending data
+
+    contactSuccess.textContent =
+        `Thank you, ${inquiry.fullName}! ` +
+        "Your demonstration message was submitted successfully. " +
+        "No actual message was sent.";
+
+    contactSuccess.hidden = false;
+
+    // Reset the form and character counter
+
+    contactForm.reset();
+
+    contactRequiredFields.forEach(function(fieldId) {
+
+        const field = document.getElementById(fieldId);
+
+        if (field) {
+            clearContactError(field);
+        }
+    });
+
+    updateMessageCount();
+}
+
+// Initialize Contact Form Functionality
+
+if (contactForm) {
+
+    contactForm.addEventListener(
+        "submit",
+        handleContactSubmission
+    );
+
+    // Revalidate fields when the user corrects an error
+
+    contactRequiredFields.forEach(function(fieldId) {
+
+        const field = document.getElementById(fieldId);
+
+        if (!field) return;
+
+        const eventType =
+            field.tagName === "SELECT" ? "change" : "input";
+
+        field.addEventListener(eventType, function() {
+
+            if (field.classList.contains("input-error")) {
+                validateContactField(field);
+            }
+
+            contactSuccess.hidden = true;
+        });
+    });
+
+    // Update the character counter while typing
+
+    if (contactMessage) {
+
+        contactMessage.addEventListener(
+            "input",
+            updateMessageCount
+        );
+    }
+
+    updateMessageCount();
+}
